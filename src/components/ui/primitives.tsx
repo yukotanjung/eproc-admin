@@ -5,7 +5,7 @@ export function cn(...classes: Array<string | false | null | undefined>): string
   return classes.filter(Boolean).join(' ')
 }
 
-export type ButtonVariant = 'primary' | 'outline' | 'secondary' | 'ghost' | 'destructive'
+export type ButtonVariant = 'primary' | 'outline' | 'secondary' | 'ghost' | 'destructive' | 'success'
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'icon' | 'iconSm'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -32,6 +32,7 @@ export function Button({
     secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/80',
     ghost: 'text-muted-foreground hover:text-foreground hover:bg-accent',
     destructive: 'border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100',
+    success: 'bg-emerald-600 text-white shadow-sm hover:bg-emerald-700',
   }
   const sizes: Record<ButtonSize, string> = {
     xs: 'h-6 px-2 text-xs gap-1 rounded-md [&_svg]:size-3.5',

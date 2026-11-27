@@ -214,6 +214,13 @@ export const procurementApi = {
     return data
   },
 
+  async publish(id: number) {
+    const { data } = await apiClient.post<DefaultRes<ProcurementItem>>(
+      `/api/procurement/${id}/publish`,
+    )
+    return data
+  },
+
   async cancel(id: number, reason?: string) {
     const { data } = await apiClient.post<DefaultRes<ProcurementItem>>(
       `/api/procurement/${id}/cancel`,

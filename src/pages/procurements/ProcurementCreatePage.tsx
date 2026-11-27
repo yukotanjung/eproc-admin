@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Plus } from 'lucide-react'
@@ -33,30 +33,6 @@ export function ProcurementCreatePage() {
   const methods = methodsQuery.data?.result ?? []
   const qualifications = qualificationsQuery.data?.result ?? []
   const fundingSources = fundingSourcesQuery.data?.result ?? []
-
-  useEffect(() => {
-    setForm((prev) => {
-      const next = { ...prev }
-      let changed = false
-      if (!prev.jobTypeId && jobTypes[0]?.id) {
-        next.jobTypeId = jobTypes[0].id
-        changed = true
-      }
-      if (!prev.procurementMethodId && methods[0]?.id) {
-        next.procurementMethodId = methods[0].id
-        changed = true
-      }
-      if (!prev.qualificationId && qualifications[0]?.id) {
-        next.qualificationId = qualifications[0].id
-        changed = true
-      }
-      if (!prev.fundingSourceId && fundingSources[0]?.id) {
-        next.fundingSourceId = fundingSources[0].id
-        changed = true
-      }
-      return changed ? next : prev
-    })
-  }, [jobTypes, methods, qualifications, fundingSources])
 
   const { errors, validate, clearError } = useFormValidation(procurementFormSchema)
 

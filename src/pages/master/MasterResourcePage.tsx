@@ -188,7 +188,10 @@ export function MasterResourcePage({ resource }: { resource: MasterResourceKey }
   const jobFields = jobFieldsQuery.data?.result ?? []
 
   const filteredModalJobFields = form.jobTypeId
-    ? jobFields.filter((jf) => !jf.jobTypeId || jf.jobTypeId === form.jobTypeId)
+    ? jobFields.filter((jf) => {
+        const jfTypeId = jf.jobTypeId ?? jf.jobType?.id
+        return !jfTypeId || Number(jfTypeId) === Number(form.jobTypeId)
+      })
     : jobFields
 
   const masterSchema = useMemo(
@@ -518,7 +521,7 @@ export function MasterResourcePage({ resource }: { resource: MasterResourceKey }
               error={errors.jobTypeId}
               value={form.jobTypeId || ''}
               onChange={(v) => {
-                setForm({ ...form, jobTypeId: Number(v) })
+                setForm({ ...form, jobTypeId: Number(v), jobFieldId: undefined })
                 clearError('jobTypeId')
               }}
               placeholder="Pilih Jenis Pekerjaan"

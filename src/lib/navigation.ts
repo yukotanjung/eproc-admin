@@ -80,14 +80,14 @@ export const NAV_ITEMS: NavItem[] = [
     group: 'Master Pekerjaan',
     description: 'Rincian sub-bidang pekerjaan untuk paket pengadaan',
   },
-  {
+  /*{
     label: 'Klasifikasi',
     to: '/master/classification',
     icon: Tags,
     permission: PERMISSIONS.CLASSIFICATION_READ,
     group: 'Master Pekerjaan',
     description: 'Klasifikasi penyedia berdasarkan jenis dan bidang pekerjaan',
-  },
+  },*/
   {
     label: 'Kualifikasi Usaha',
     to: '/master/qualification',

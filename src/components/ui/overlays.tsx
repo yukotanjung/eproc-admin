@@ -253,7 +253,7 @@ export function FormDialog({
   description?: ReactNode
   submitLabel?: string
   cancelLabel?: string
-  tone?: 'primary' | 'destructive'
+  tone?: 'primary' | 'destructive' | 'success'
   onSubmit?: () => void | Promise<void>
   size?: 'sm' | 'md' | 'lg' | 'xl'
   loading?: boolean
@@ -277,7 +277,7 @@ export function FormDialog({
             {cancelLabel}
           </Button>
           <Button
-            variant={tone === 'destructive' ? 'destructive' : 'primary'}
+            variant={tone === 'destructive' ? 'destructive' : tone === 'success' ? 'success' : 'primary'}
             size="sm"
             type="submit"
             form="dialog-form"
@@ -310,7 +310,7 @@ export function ConfirmDialog({
   title: ReactNode
   description?: ReactNode
   confirmLabel?: string
-  tone?: 'primary' | 'destructive'
+  tone?: 'primary' | 'destructive' | 'success'
   onConfirm?: () => void | Promise<void>
   loading?: boolean
 }) {
@@ -327,7 +327,7 @@ export function ConfirmDialog({
             Batal
           </Button>
           <Button
-            variant={tone === 'destructive' ? 'destructive' : 'primary'}
+            variant={tone === 'destructive' ? 'destructive' : tone === 'success' ? 'success' : 'primary'}
             size="sm"
             loading={loading}
             onClick={() => {

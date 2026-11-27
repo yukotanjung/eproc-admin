@@ -12,6 +12,7 @@ import {
   Edit3,
   FileArchive,
   FileText,
+  Globe,
   Layers,
   Plus,
   Save,
@@ -663,6 +664,31 @@ export function ProcurementDetailPage() {
     }
   }
 
+  const [publishConfirmOpen, setPublishConfirmOpen] = useState(false)
+  const [publishing, setPublishing] = useState(false)
+
+  const handlePublish = async () => {
+    setPublishing(true)
+    try {
+      await procurementApi.publish(procurementId)
+      toast.push({
+        title: 'Paket pengadaan ditayangkan',
+        description: 'Status paket sekarang Tayang.',
+        tone: 'success',
+      })
+      setPublishConfirmOpen(false)
+      queryClient.invalidateQueries({ queryKey: ['procurements'] })
+    } catch (err) {
+      toast.push({
+        title: 'Gagal menayangkan paket pengadaan',
+        description: getApiErrorMessage(err),
+        tone: 'error',
+      })
+    } finally {
+      setPublishing(false)
+    }
+  }
+
   const refreshWorkspace = () => {
     setIsSchedulePreview(false)
     detailQuery.refetch()
@@ -683,19 +709,31 @@ export function ProcurementDetailPage() {
           <ArrowLeft className="size-3.5" />
           Kembali ke Daftar Paket Pengadaan
         </Link>
-        <RefreshButton
-          size="xs"
-          label="Segarkan Ruang Kerja"
-          loading={
-            detailQuery.isFetching ||
-            subFieldsQuery.isFetching ||
-            schedulesQuery.isFetching ||
-            hpsQuery.isFetching ||
-            documentsQuery.isFetching ||
-            checklistQuery.isFetching
-          }
-          onClick={refreshWorkspace}
-        />
+        <div className="flex items-center gap-2">
+          {procurement && (procurement.status || 'draft') === 'draft' && (
+            <Button
+              size="xs"
+              variant="success"
+              onClick={() => setPublishConfirmOpen(true)}
+            >
+              <Globe className="size-3.5" />
+              Tayangkan
+            </Button>
+          )}
+          <RefreshButton
+            size="xs"
+            label="Segarkan Ruang Kerja"
+            loading={
+              detailQuery.isFetching ||
+              subFieldsQuery.isFetching ||
+              schedulesQuery.isFetching ||
+              hpsQuery.isFetching ||
+              documentsQuery.isFetching ||
+              checklistQuery.isFetching
+            }
+            onClick={refreshWorkspace}
+          />
+        </div>
       </div>
 
       <PageHeader
@@ -1951,25 +1989,18 @@ export function ProcurementDetailPage() {
           ) : (
             filteredModalSubFields.map((sf) => {
               const checked = selectedSubFieldIds.includes(sf.id)
+              const toggle = () =>
+                setSelectedSubFieldIds((prev) =>
+                  prev.includes(sf.id) ? prev.filter((x) => x !== sf.id) : [...prev, sf.id],
+                )
               return (
-                <label
+                <div
                   key={sf.id}
-                  onClick={() =>
-                    setSelectedSubFieldIds((prev) =>
-                      checked ? prev.filter((x) => x !== sf.id) : [...prev, sf.id],
-                    )
-                  }
-                  className="flex items-center justify-between gap-2 px-3 py-2 text-xs hover:bg-accent/50 cursor-pointer"
+                  onClick={toggle}
+                  className="flex items-center justify-between gap-2 px-3 py-2 text-xs hover:bg-accent/50 cursor-pointer select-none"
                 >
                   <div className="flex items-center gap-2 min-w-0">
-                    <Checkbox
-                      checked={checked}
-                      onChange={() =>
-                        setSelectedSubFieldIds((prev) =>
-                          checked ? prev.filter((x) => x !== sf.id) : [...prev, sf.id],
-                        )
-                      }
-                    />
+                    <Checkbox checked={checked} onChange={toggle} />
                     <span title={sf.name} className="truncate font-medium text-foreground">
                       {sf.name}
                     </span>
@@ -1977,12 +2008,22 @@ export function ProcurementDetailPage() {
                   <span className="shrink-0 text-[11px] text-muted-foreground">
                     {sf.jobField?.name ?? ''}
                   </span>
-                </label>
+                </div>
               )
             })
           )}
         </div>
       </FormDialog>
+      <ConfirmDialog
+        open={publishConfirmOpen}
+        onClose={() => setPublishConfirmOpen(false)}
+        title="Tayangkan Paket Pengadaan?"
+        description="Status paket pengadaan akan diubah dari Draf menjadi Tayang."
+        confirmLabel="Tayangkan"
+        tone="success"
+        loading={publishing}
+        onConfirm={handlePublish}
+      />
     </div>
   )
 }
