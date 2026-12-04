@@ -62,6 +62,7 @@ export interface ProcurementScheduleItem {
   id: number
   procurementId?: number
   procurementMethodStageId?: number | null
+  procurementStageId?: number | null
   sequence: number
   name: string
   durationDays?: number
@@ -70,7 +71,17 @@ export interface ProcurementScheduleItem {
   requiresFile: boolean
   isPublic: boolean
   pageKey?: string | null
+  vendorPageKey?: string | null
+  adminPageKey?: string | null
   processKey?: string | null
+  processLabel?: string | null
+  vendorActionType?: string | null
+  vendorActionLabel?: string | null
+  adminActionType?: string | null
+  adminActionLabel?: string | null
+  gatingMode?: string | null
+  gatingModeLabel?: string | null
+  supportsFileChecklist?: boolean
   description?: string | null
   startAt?: string | null
   endAt?: string | null
